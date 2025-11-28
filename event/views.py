@@ -3,7 +3,6 @@ from rest_framework.decorators import action
 from rest_framework.response import Response
 from rest_framework.permissions import IsAuthenticated, AllowAny
 from django_filters.rest_framework import DjangoFilterBackend
-from django.utils import timezone
 
 from .models import Event, Category
 from .serializers import (
@@ -63,30 +62,7 @@ class EventViewSet(viewsets.ModelViewSet):
             return Response(serializer.data, status=status.HTTP_201_CREATED)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
-    @action(detail=True, methods=['get'])
-    def reviews(self, request, pk=None):
-        event = self.get_object()
-        reviews = event.reviews.all()
-        serializer = EventReviewSerializer(reviews, many=True)
-        return Response(serializer.data)
 
-    @action(detail=False, methods=['get'])
-    def upcoming(self, request):
-        now = timezone.now()
-        upcoming_events = Event.objects.filter(start_date__gte=now, status='published').order_by('start_date')
-        serializer = self.get_serializer(upcoming_events, many=True)
-        return Response(serializer.data)
 
-    @action(detail=False, methods=['get'])
-    def my_events(self, request):
-        events = Event.objects.filter(organizer=request.user)
-        serializer = self.get_serializer(events, many=True)
-        return Response(serializer.data)
-
-    @action(detail=False, methods=['get'])
-    def featured(self, request):
-        featured_events = Event.objects.filter(is_featured=True, status='published')
-        serializer = self.get_serializer(featured_events, many=True)
-        return Response(serializer.data)
 
 

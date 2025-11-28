@@ -43,6 +43,7 @@ INSTALLED_APPS = [
     'booking',
     'rest_framework',
     'drf_yasg',
+    'drf_spectacular',
     'django_filters',
 ]
 
@@ -119,7 +120,6 @@ REST_FRAMEWORK = {
         'django_filters.rest_framework.DjangoFilterBackend'
     ],
     'DEFAULT_PAGINATION_CLASS': None,
-    'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
 }
 
 from datetime import timedelta
