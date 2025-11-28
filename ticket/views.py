@@ -1,4 +1,5 @@
-from rest_framework import viewsets, status
+from django_filters.rest_framework import DjangoFilterBackend
+from rest_framework import viewsets, status, filters
 from rest_framework.decorators import action
 from rest_framework.response import Response
 from rest_framework.permissions import AllowAny, IsAdminUser
@@ -10,7 +11,7 @@ from .serializers import TicketSerializer, TicketCreateSerializer, TicketPurchas
 class TicketViewSet(viewsets.ModelViewSet):
     queryset = Ticket.objects.all()
     permission_classes = [AllowAny]
-    filterset_fields = ['event', 'ticket_type', 'status']
+    filter_backends = [DjangoFilterBackend, filters.SearchFilter]
 
     def get_serializer_class(self):
         if self.action == 'create':

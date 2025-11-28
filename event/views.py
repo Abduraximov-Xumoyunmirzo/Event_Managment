@@ -28,9 +28,9 @@ class CategoryViewSet(viewsets.ModelViewSet):
 
 class EventViewSet(viewsets.ModelViewSet):
     queryset = Event.objects.all()
+    serializer_class = EventListSerializer
     permission_classes = [AllowAny]
-    filter_backends = [DjangoFilterBackend, filters.SearchFilter, filters.OrderingFilter]
-    filterset_fields = ['category', 'status', 'organizer']
+    filter_backends = [DjangoFilterBackend, filters.SearchFilter]
     search_fields = ['title', 'description', 'location']
     ordering_fields = ['start_date', 'created_at', 'price']
     ordering = ['-start_date']
@@ -88,3 +88,5 @@ class EventViewSet(viewsets.ModelViewSet):
         featured_events = Event.objects.filter(is_featured=True, status='published')
         serializer = self.get_serializer(featured_events, many=True)
         return Response(serializer.data)
+
+

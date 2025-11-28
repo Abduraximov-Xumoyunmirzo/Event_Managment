@@ -30,7 +30,7 @@ class EventListSerializer(serializers.ModelSerializer):
     class Meta:
         model = Event
         fields = ['id', 'title', 'image', 'category', 'start_date', 'end_date',
-                  'location', 'price', 'organizer', 'status', 'available_tickets']
+                  'location', 'organizer', 'status', 'available_tickets']
 
     def get_available_tickets(self, obj):
         return obj.available_tickets()
@@ -47,7 +47,7 @@ class EventDetailSerializer(serializers.ModelSerializer):
         model = Event
         fields = ['id', 'title', 'description', 'category', 'organizer', 'start_date',
                   'end_date', 'location', 'capacity', 'image',
-                  'price', 'status', 'is_featured', 'available_tickets', 'average_rating',
+                  'status', 'is_featured', 'available_tickets', 'average_rating',
                   'reviews', 'created_at', 'updated_at']
         read_only_fields = ['id', 'created_at', 'updated_at']
 
@@ -65,7 +65,7 @@ class EventCreateUpdateSerializer(serializers.ModelSerializer):
     class Meta:
         model = Event
         fields = ['title', 'description', 'category', 'start_date', 'end_date',
-                  'location', 'capacity', 'image', 'price', 'status']
+                  'location', 'capacity', 'image', 'status']
 
     def create(self, validated_data):
         validated_data['organizer'] = self.context['request'].user

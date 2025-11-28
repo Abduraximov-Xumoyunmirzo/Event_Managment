@@ -12,7 +12,7 @@ class CategoryAdmin(admin.ModelAdmin):
 @admin.register(Event)
 class EventAdmin(admin.ModelAdmin):
     list_display = ['title', 'organizer', 'category', 'start_date', 'status',
-                    'capacity', 'price', 'is_featured']
+                    'capacity', 'is_featured']
     list_filter = ['status', 'category', 'is_featured', 'start_date']
     search_fields = ['title', 'organizer__email', 'location']
     readonly_fields = ['created_at', 'updated_at']
@@ -21,11 +21,11 @@ class EventAdmin(admin.ModelAdmin):
         ('Asosiy ma\'lumot', {
             'fields': ('title', 'description', 'category', 'organizer', 'image')
         }),
-        ('Vaqt va joylanish', {
-            'fields': ('start_date', 'end_date', 'location', 'latitude', 'longitude')
+        ('Vaqt va joylashish', {
+            'fields': ('start_date', 'end_date', 'location')
         }),
         ('Chiptalar va narx', {
-            'fields': ('capacity', 'price')
+            'fields': ('capacity',)
         }),
         ('Status', {
             'fields': ('status', 'is_featured')
@@ -35,7 +35,6 @@ class EventAdmin(admin.ModelAdmin):
             'classes': ('collapse',)
         }),
     )
-
     actions = ['make_published', 'make_cancelled']
 
     def make_published(self, request, queryset):
